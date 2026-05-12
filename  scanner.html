@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <script>
+        const webapp = window.Telegram.WebApp;
+        webapp.ready();
+
+        // Відкриваємо нативний сканер Telegram відразу при завантаженні
+        webapp.showScanQrPopup({
+            text: "Наведіть камеру на QR-код UKD FAMILY"
+        }, function(result) {
+            // Коли QR відскановано:
+            // result містить текст з QR-коду (наприклад, https://t.me/bot?start=UKD-123)
+            
+            // Витягуємо тільки частину після start=
+            const code = result.split('start=')[1] || result;
+            
+            // Відправляємо дані боту
+            webapp.sendData(code);
+            
+            // Закриваємо Mini App
+            webapp.close();
+            return true; 
+        });
+    </script>
+</body>
+</html>
